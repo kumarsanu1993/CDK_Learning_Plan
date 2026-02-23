@@ -50,6 +50,6 @@ jobs:
       - name: Synthesize CDKTF JSON payload
         run: npx cdktf synth
 
-      # - name: Deploy Terraform directly to AWS
-      #   if: github.ref == 'refs/heads/main'
-      #   run: npx cdktf deploy --auto-approve
+      - name: Deploy Terraform directly to AWS
+        if: github.ref == 'refs/heads/main'
+        run: npx cdktf deploy --auto-approve
