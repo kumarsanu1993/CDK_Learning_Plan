@@ -1,0 +1,9 @@
+node_modules/
+.DS_Store
+*.tfstate
+*.tfstate.backup
+cdktf.out/
+cdk.out/
+dist/
+coverage/
+jest.config.js # wait, jest.config.js should be tracked. 
