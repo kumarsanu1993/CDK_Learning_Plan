@@ -16,7 +16,8 @@ Start your journey here by reviewing the provided technical documents step-by-st
 4. **[03 - AWS CDK vs CDKTF](./03-aws-cdk-vs-cdktf.md)**: An expert-level architectural comparison contrasting AWS CloudFormation capabilities versus Terraform's multi-cloud execution DAG natively.
 5. **[04 - Testing and Assertions](./04-testing-and-assertions.md)**: Detailed guidance on utilizing tools like **Jest** to test your infrastructure natively verifying secure properties.
 6. **[05 - Local Environment Setup & Debugging](./05-local-environment-setup-and-debugging.md)**: A targeted guide for juniors migrating from standard `terraform` binaries to Node.js workflows. Covers `package.json`, TypeScript compilers, and CDKTF state lockers natively.
-7. **[Master Presentation Deck: CDK vs CDKTF](./Master-Presentation-Deck-CDK-and-CDKTF.md)**: A complete, professional, phase-driven pitch deck/script for DevOps Leads. Explicitly covers the exact organizational migration spanning beginner concepts, intermediate architecture (L1/L2/L3), and advanced Shift-Left Unit Testing integrations.
+7. **[06 - GitHub Actions CI/CD Workflows](./06-github-actions-cicd-setup.md)**: Establishes a Shift-Left secure Deployment Pipeline using OIDC architecture strictly integrating `Jest` unit tests blocking unencrypted assets natively inside PR code reviews.
+8. **[Master Presentation Deck: CDK vs CDKTF](./Master-Presentation-Deck-CDK-and-CDKTF.md)**: A complete, professional, phase-driven pitch deck/script for DevOps Leads. Explicitly covers the exact organizational migration spanning beginner concepts, intermediate architecture (L1/L2/L3), and advanced Shift-Left Unit Testing integrations.
 
 ---
 

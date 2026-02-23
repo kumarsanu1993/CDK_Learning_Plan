@@ -1,0 +1,55 @@
+name: Deploy HashiCorp CDKTF E2E Project
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+permissions:
+  id-token: write   # Required natively for AWS OIDC authentication
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Build, Test & Synth
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./e2e-project/cdktf
+        
+    steps:
+      - name: Checkout Codebase
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js Environment
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Setup HashiCorp Terraform CLI
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.5.0 # Ensure consistency with local version
+
+      - name: Install NPM Dependencies
+        run: npm install
+
+      - name: Get AWS CDKTF Provider Bindings
+        run: npm run get
+
+      - name: Execute Jest Assertions (Shift-Left Testing)
+        run: npm run test
+
+      - name: Configure AWS Credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::111122223333:role/GitHubActionsCDKTFRole # REPLACE THIS
+          aws-region: us-east-1
+
+      - name: Synthesize CDKTF JSON payload
+        run: npx cdktf synth
+
+      # - name: Deploy Terraform directly to AWS
+      #   if: github.ref == 'refs/heads/main'
+      #   run: npx cdktf deploy --auto-approve
