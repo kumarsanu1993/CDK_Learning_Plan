@@ -5,14 +5,24 @@ on:
     branches: [ "main" ]
   pull_request:
     branches: [ "main" ]
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'Action to perform (deploy vs destroy)'
+        required: true
+        default: 'deploy'
+        type: choice
+        options:
+        - deploy
+        - destroy
 
 permissions:
   id-token: write   # Required natively for AWS OIDC authentication
   contents: read    # Required to checkout the codebase
 
 jobs:
-  build-and-test:
-    name: Build, Test & Synth
+  execute-pipeline:
+    name: AWS CDK Execution Pipeline
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -31,17 +41,25 @@ jobs:
         run: npm install
 
       - name: Execute Jest Assertions (Shift-Left Testing)
+        if: github.event.inputs.action != 'destroy'
         run: npm run test
 
-      - name: Configure AWS Credentials (OIDC)
+      - name: Configure AWS Credentials (OIDC via GitHub Secrets)
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: arn:aws:iam::111122223333:role/GitHubActionsCDKRole # REPLACE THIS
-          aws-region: us-east-1
+          # Securely injects Role ARN and Default Region from Repository Secrets natively
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ${{ secrets.AWS_REGION || 'us-east-1' }}
 
       - name: Synthesize CloudFormation Templates
+        if: github.event.inputs.action != 'destroy'
         run: npx cdk synth
 
       - name: Deploy CloudFormation to AWS
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' && github.event.inputs.action != 'destroy'
         run: npx cdk deploy --all --require-approval never
+
+      - name: Manual Destroy CloudFormation Infrastructure
+        # This explicitly restricts destroy operations solely to manual UI workflow_dispatch triggers
+        if: github.event.inputs.action == 'destroy'
+        run: npx cdk destroy --all --force
