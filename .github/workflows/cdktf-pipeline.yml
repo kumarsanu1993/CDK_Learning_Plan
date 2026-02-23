@@ -57,9 +57,6 @@ jobs:
         if: github.event.inputs.action != 'destroy'
         run: npm audit --audit-level=high
 
-      - name: Get AWS CDKTF Provider Bindings
-        if: github.event.inputs.action != 'destroy'
-        run: npm run get
 
       - name: Execute Jest Assertions (Shift-Left Testing)
         if: github.event.inputs.action != 'destroy'

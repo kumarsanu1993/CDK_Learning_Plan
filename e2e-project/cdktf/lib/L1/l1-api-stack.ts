@@ -32,7 +32,7 @@ export class L1TaskApiStack extends TerraformStack {
     });
 
     const lambdaAsset = new TerraformAsset(this, "LambdaCodeAsset", {
-      path: path.resolve(__dirname, "../../../lambda"),
+      path: path.resolve(__dirname, "../../lambda"),
       type: AssetType.ARCHIVE
     });
 

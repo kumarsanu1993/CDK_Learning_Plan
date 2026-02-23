@@ -16,8 +16,8 @@ export class TaskManagementMicroservice extends Construct {
 
     const routerLambda = new lambda.Function(this, 'Router', {
       runtime: lambda.Runtime.NODEJS_18_X,
-      code: lambda.Code.fromAsset(path.join(__dirname, '../../../lambda')),
-      handler: 'get-tasks.handler', 
+      code: lambda.Code.fromAsset(path.join(__dirname, '../../lambda')),
+      handler: 'get-tasks.handler',
     });
 
     // L3 Pattern: LambdaRestApi organically abstracts ALL Gateway integrations, Methods, and default Proxy routing.
@@ -37,7 +37,7 @@ export class TaskManagementMicroservice extends Construct {
 export class L3ApiStack extends cdk.Stack {
   constructor(scope: Construct, id: string, props?: cdk.StackProps) {
     super(scope, id, props);
-    
+
     // Deploying the massive architecture in literally 1 organic line of code:
     new TaskManagementMicroservice(this, 'CoreMicroserviceApp');
   }

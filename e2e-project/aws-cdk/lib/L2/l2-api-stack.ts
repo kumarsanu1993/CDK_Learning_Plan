@@ -11,7 +11,7 @@ export class L2ApiStack extends cdk.Stack {
     // L2 Construct: Sensible defaults. Automatically calculates Roles, IAM permissions, and S3 asset bundling.
     const createTaskLambda = new lambda.Function(this, 'CreateTaskHandler', {
       runtime: lambda.Runtime.NODEJS_18_X,
-      code: lambda.Code.fromAsset(path.join(__dirname, '../../../lambda')),
+      code: lambda.Code.fromAsset(path.join(__dirname, '../../lambda')),
       handler: 'create-task.handler',
     });
 

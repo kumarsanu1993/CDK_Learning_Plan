@@ -31,7 +31,7 @@ export class CdktfServerlessFunction extends Construct {
     });
 
     const asset = new TerraformAsset(this, "Asset", {
-      path: path.resolve(__dirname, "../../../lambda"),
+      path: path.resolve(__dirname, "../../lambda"),
       type: AssetType.ARCHIVE
     });
 
