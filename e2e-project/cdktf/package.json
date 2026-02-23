@@ -1,0 +1,19 @@
+{
+  "name": "cdktf-e2e",
+  "version": "1.0.0",
+  "main": "main.js",
+  "scripts": {
+    "get": "cdktf get",
+    "build": "tsc",
+    "synth": "cdktf synth",
+    "deploy": "cdktf deploy"
+  },
+  "devDependencies": {
+    "typescript": "^5.2.2"
+  },
+  "dependencies": {
+    "@cdktf/provider-aws": "^17.0.0",
+    "cdktf": "^0.18.0",
+    "constructs": "^10.0.0"
+  }
+}
