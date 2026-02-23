@@ -1,74 +1,49 @@
-# AWS CDKTF with TypeScript: The DevOps Migration Guide
+# AWS CDKTF & CDK - The Master Learning Plan
 
-This document is specifically tailored for Senior AWS DevOps Engineers who already master HashiCorp Configuration Language (HCL) and Terraform, mapping out a direct transition path to mastering the AWS Cloud Development Kit for Terraform (CDKTF) using TypeScript.
+Welcome to the **CDK Learning Plan** repository! This project is a comprehensive guide specifically tailored for Senior AWS DevOps Engineers transitioning from static HashiCorp Configuration Language (HCL) or YAML templates, toward full Object-Oriented Infrastructure-as-Code (IaC) architectures utilizing TypeScript.
 
-## 🎯 Phase 1: Paradigm Shift - HCL vs. CDKTF
-### 1.1 The Synthesis Model
-- **Concept**: CDKTF does **NOT** replace Terraform. It *synthesizes* TypeScript into JSON-based Terraform configuration files (`cdk.tf.json`). 
-- **Under the Hood**: The standard `terraform init`, `terraform plan`, and `terraform apply` commands are still executed natively by the compiler behind the scenes.
-- **Mental Shift**: Stop thinking in raw text blocks. Start thinking in Object-Oriented Programming (OOP) classes and native memory references.
-
-### 1.2 TypeScript Crash Course for DevOps
-Before writing infrastructure, master these TS constructs:
-- **Lexical Scoping**: `let` vs `const` vs `var`.
-- **Typing Strictness**: Interfaces, Enums, and basic primitive types (`String`, `Number`, `boolean`).
-- **OOP Basics**: Classes, Constructors, `extends`, and Interface implementations.
-- **Dependency Management**: Migrating away from HCL `module` blocks towards standard `npm install` packages and ES6 `import`/`export` syntax.
+This repository encompasses both the exact theoretical learning material and the raw, real-world **End-To-End (E2E) Architectural deployments** comparing natively executed AWS CDK against HashiCorp's CDKTF.
 
 ---
 
-## 🛠 Phase 2: Project Initialization & Configuration
-### 2.1 The CDKTF CLI
-- Install globally: `npm install --global cdktf-cli`
-- Initialize standard AWS TS App: `cdktf init --template="typescript" --providers="aws@~>5.0"`
-- **Core Commands to Master**: `cdktf synth`, `cdktf diff` (equivalent to plan), and `cdktf deploy` (equivalent to apply).
+## 📚 Technical Reading Guides
 
-### 2.2 Anatomy of a CDKTF App
-- **App**: `new App()` acts as the global root of your infrastructure tree.
-- **Stack**: Maps exactly to a standard `terraform.tfstate` file boundary. `class MyStack extends TerraformStack`.
-- **Constructs**: Standard AWS resources initiated inside your Stack constructor.
+Start your journey here by reviewing the provided technical documents step-by-step:
 
-### 2.3 Managing State & Backends natively
-- Drop `backend.tf`.
-- Define remote backend state directly within the TypeScript constructor natively utilizing the `S3Backend` or `RemoteBackend` constructs imported from `cdktf` core package.
+1. **[00 - AWS CDKTF Learning Plan](./00-aws-cdktf-learning-plan.md)**: Foundational roadmap outlining the migration path from standard HCL to TypeScript synthesis. *(Also available to explicitly download as a [Microsoft Word Document](./AWS-CDKTF-Learning-Plan.docx))*
+2. **[01 - TypeScript Basics for CDKTF](./01-typescript-basics-for-cdktf.md)**: A crash course explicitly mapping HCL `locals`, `count`, and interpolation variables squarely into native TypeScript `Interfaces`, `Array.map()`, and ES6 string templates.
+3. **[02 - Core Components](./02-aws-cdk-core-components.md)**: Understanding exactly what the Construct Hierarchy means from `App` down towards exact `Stack` instantiations. 
+4. **[03 - AWS CDK vs CDKTF](./03-aws-cdk-vs-cdktf.md)**: An expert-level architectural comparison contrasting AWS CloudFormation capabilities versus Terraform's multi-cloud execution DAG natively.
+5. **[04 - Testing and Assertions](./04-testing-and-assertions.md)**: Detailed guidance on utilizing tools like **Jest** to test your infrastructure natively verifying secure properties (like encryption) *before* Cloud deployment algorithms trigger.
 
 ---
 
-## 🔄 Phase 3: Translating HCL Constructs to TypeScript
-### 3.1 Resolving Resources & Data Sources
-- **HCL**: `resource "aws_vpc" "main" { ... }`
-- **TS**: `const vpc = new Vpc(this, "MyVpc", { ... })`
-- **Cross-Resource Referencing**: No more string interpolation (`${aws_vpc.main.id}`). Pass objects elegantly: `vpcId: vpc.id`.
+## 🚀 The End-to-End Practical Implementation: L1, L2, L3
 
-### 3.2 Loops and Iterations
-- Replace Terraform `count` and `for_each`.
-- Utilize pure TypeScript ES6 loops natively inside the constructor: `[1, 2, 3].map(az => new Subnet(this, "Subnet" + az, {...}))`
+The highlight of this repository is the **[e2e-project](./e2e-project/)** folder. It physically executes the entirety of everything explained in the documentation above. We have generated a scalable Serverless Task API (Gateway + Multi-Lambda Router) dynamically provisioned twice: Once utilizing Native **AWS CDK** and again distinctly utilizing **HashiCorp CDKTF**.
 
-### 3.3 Conditionals and Dynamic Blocks
-- Terraform ternary operators (`var.is_prod ? x : y`) become native Typescript `if/else` logic dictating whether a `new Construct()` gets instantiated entirely.
-- Complex `dynamic {}` blocks simply become standard string maps (`Map<string, any>`) dynamically joined array lists before being passed to construct interfaces.
+Inside the `/e2e-project`, you will find architecture vividly decomposed explicitly into our 3 core Constructs:
+
+* **[Level 1 (L1) Constructs](./e2e-project/README.md#libl1-raw-level-1-constructs)**: We manually map exhaustive 1-to-1 CloudFormation/Terraform API bindings writing identical low-level resources organically.
+* **[Level 2 (L2) Constructs](./e2e-project/README.md#libl2-standard-level-2-constructs)**: We write custom reusable Typescript Modules seamlessly burying messy repetitive boilerplate. 
+* **[Level 3 (L3) God Patterns](./e2e-project/README.md#libl3-architectural-patterns-god-mode-constructs)**: Using precisely 1 line of code to deploy complex HTTP APIs wrapped completely alongside underlying integrations organically bypassing manual constraints entirely.
 
 ---
 
-## 🏗 Phase 4: Advanced Architectures & Organization
-### 4.1 Reusable Custom Constructs (L2/L3 equivalents)
-- **Concept**: Stop writing repetitive TF Modules. Write custom TypeScript Classes encapsulating highly opinionated, secure AWS architectures.
-- **Example**: `export class SecureEksCluster extends Construct { ... }` natively bundling VPC bindings, Node IAM roles, mapping KMS encryptions, and logging buckets intrinsically under one reusable npm object.
+### 🧪 Executing Unit Tests Natively
 
-### 4.2 Cross-Stack References
-- Moving resources gracefully between totally distinct Remote State files (e.g. `NetworkStack` -> `AppStack`).
-- CDKTF utilizes "Cross-Stack References" parsing native Terraform Outputs and implicit Data source retrieval seamlessly during compilation.
+Inside this codebase, you can explicitly run unit tests against our L1, L2, and L3 infrastructure constructs natively checking validity without authenticating towards AWS.
 
----
+**Testing the AWS CDK Approach:**
+```bash
+cd e2e-project/aws-cdk
+npm install
+npm run test
+```
 
-## 🛡 Phase 5: Testing & CI/CD Pipelines
-### 5.1 Infrastructure Unit Testing (Jest)
-- Harness the power of Software Engineering for your IaC.
-- Utilize `"cdktf/testing"` and `jest` to synthesize the JSON config directly into memory locally, explicitly parsing assertions mapping configurations without building anything on AWS.
-- *Example*: `expect(Testing.synth(stack)).toHaveResourceWithProperties(S3Bucket, { block_public_acls: true })`
-
-### 5.2 CI/CD Integration (GitHub Actions)
-- Define standard Node pipelines configuring OIDC bindings towards AWS.
-- Run `npm ci`, `npm run compile`.
-- Execute `cdktf diff` automatically natively embedding PR comments using `tf-summarizer` tools.
-- Finally execute `cdktf deploy --auto-approve` executing deployment cycles elegantly post-merge.
+**Testing the HashiCorp CDKTF Approach:**
+```bash
+cd e2e-project/cdktf
+npm install
+npm run test
+```
