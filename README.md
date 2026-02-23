@@ -14,7 +14,9 @@ Start your journey here by reviewing the provided technical documents step-by-st
 2. **[01 - TypeScript Basics for CDKTF](./01-typescript-basics-for-cdktf.md)**: A crash course explicitly mapping HCL `locals`, `count`, and interpolation variables squarely into native TypeScript `Interfaces`, `Array.map()`, and ES6 string templates.
 3. **[02 - Core Components](./02-aws-cdk-core-components.md)**: Understanding exactly what the Construct Hierarchy means from `App` down towards exact `Stack` instantiations. 
 4. **[03 - AWS CDK vs CDKTF](./03-aws-cdk-vs-cdktf.md)**: An expert-level architectural comparison contrasting AWS CloudFormation capabilities versus Terraform's multi-cloud execution DAG natively.
-5. **[04 - Testing and Assertions](./04-testing-and-assertions.md)**: Detailed guidance on utilizing tools like **Jest** to test your infrastructure natively verifying secure properties (like encryption) *before* Cloud deployment algorithms trigger.
+5. **[04 - Testing and Assertions](./04-testing-and-assertions.md)**: Detailed guidance on utilizing tools like **Jest** to test your infrastructure natively verifying secure properties.
+6. **[05 - Local Environment Setup & Debugging](./05-local-environment-setup-and-debugging.md)**: A targeted guide for juniors migrating from standard `terraform` binaries to Node.js workflows. Covers `package.json`, TypeScript compilers, and CDKTF state lockers natively.
+7. **[Presentation Script For Juniors](./Presentation-Script-For-Juniors.md)**: A ready-to-use pitch deck/script for DevOps Leads to present the value of CDKTF to their engineering teams.
 
 ---
 
