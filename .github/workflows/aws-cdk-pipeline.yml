@@ -17,7 +17,7 @@ on:
         - destroy
 
 permissions:
-  id-token: write   # Required natively for AWS OIDC authentication
+  id-token: write   # Required natively for Zero-Trust AWS OIDC authentication
   contents: read    # Required to checkout the codebase
 
 jobs:
@@ -37,17 +37,28 @@ jobs:
         with:
           node-version: '18'
 
+      - name: Zero-Trust Hardcoded Secret Scan (TruffleHog)
+        uses: trufflesecurity/trufflehog@main
+        with:
+          path: ./
+          base: ${{ github.event.repository.default_branch }}
+          head: HEAD
+          extra_args: --debug --only-verified
+
       - name: Install NPM Dependencies
         run: npm install
+
+      - name: OWASP Dependency Vulnerability Scan (SCA)
+        if: github.event.inputs.action != 'destroy'
+        run: npm audit --audit-level=high
 
       - name: Execute Jest Assertions (Shift-Left Testing)
         if: github.event.inputs.action != 'destroy'
         run: npm run test
 
-      - name: Configure AWS Credentials (OIDC via GitHub Secrets)
+      - name: Configure AWS Credentials (Zero-Trust OIDC via Secrets)
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          # Securely injects Role ARN and Default Region from Repository Secrets natively
           role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
           aws-region: ${{ secrets.AWS_REGION || 'us-east-1' }}
 
@@ -55,11 +66,20 @@ jobs:
         if: github.event.inputs.action != 'destroy'
         run: npx cdk synth
 
+      - name: Shift-Left IaC Vulnerability Scan (Checkov SAST)
+        if: github.event.inputs.action != 'destroy'
+        uses: bridgecrewio/checkov-action@v12
+        with:
+          directory: ./e2e-project/aws-cdk/cdk.out
+          framework: cloudformation
+          soft_fail: true # Set to true to surface warnings without breaking pipeline initially, flip to false to strictly block merges
+          output_format: cli
+          quiet: true
+
       - name: Deploy CloudFormation to AWS
         if: github.ref == 'refs/heads/main' && github.event.inputs.action != 'destroy'
         run: npx cdk deploy --all --require-approval never
 
       - name: Manual Destroy CloudFormation Infrastructure
-        # This explicitly restricts destroy operations solely to manual UI workflow_dispatch triggers
         if: github.event.inputs.action == 'destroy'
         run: npx cdk destroy --all --force
